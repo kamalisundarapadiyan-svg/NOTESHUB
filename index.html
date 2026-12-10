@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIT Notes Hub | Academic Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="RIT Notes Hub home">
+      <span class="brand-logo">R</span>
+      <span>RIT <small>NOTES HUB</small></span>
+    </a>
+    <div class="top-actions">
+      <span id="roleBadge" class="role-badge hidden"></span>
+      <button id="themeBtn" class="btn btn-outline">◐ Theme</button>
+      <button id="logoutBtn" class="btn btn-outline hidden">Log out ↗</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN -->
+    <section id="loginView" class="login-layout">
+      <div class="login-intro">
+        <div class="eyebrow">YOUR CAMPUS. YOUR RESOURCES.</div>
+        <h1>Make every<br>study session <span>count.</span></h1>
+        <p>One organised space for lecture notes, unit materials, and academic resources.</p>
+        <div class="intro-points">
+          <div><span>✓</span> Organised by department and semester</div>
+          <div><span>✓</span> Unit-wise PDF learning resources</div>
+          <div><span>✓</span> Dedicated student and staff workspaces</div>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="eyebrow">ACADEMIC PORTAL</div>
+        <h2>Welcome back</h2>
+        <p class="muted">Choose your account type to continue.</p>
+
+        <div class="role-tabs">
+          <button type="button" class="role-tab active" data-role="student">Student</button>
+          <button type="button" class="role-tab" data-role="staff">Staff</button>
+          <button type="button" class="role-tab" data-role="admin">Admin</button>
+        </div>
+
+        <form id="loginForm">
+          <div id="studentFields">
+            <label for="studentName">Full name</label>
+            <input id="studentName" placeholder="Enter your name" autocomplete="name">
+
+            <label for="studentEmail">College email</label>
+            <input id="studentEmail" type="email" placeholder="you@college.edu">
+          </div>
+
+          <div id="staffFields" class="hidden">
+            <label for="staffUsername">Staff username</label>
+            <input id="staffUsername" autocomplete="username" placeholder="Enter staff username">
+
+            <label for="staffPassword">Password</label>
+            <input id="staffPassword" type="password" autocomplete="current-password" placeholder="Enter password">
+          </div>
+
+          <div id="adminFields" class="hidden">
+            <label for="adminUsername">Admin username</label>
+            <input id="adminUsername" autocomplete="username" placeholder="Enter admin username">
+
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password">
+          </div>
+
+          <button class="btn btn-primary full" type="submit">
+            Continue to portal <span>→</span>
+          </button>
+          <p id="loginError" class="error-text" aria-live="polite"></p>
+        </form>
+
+        <div class="demo-hint">
+          <strong>Local demo credentials</strong>
+          <p>Staff: <code>staff</code> / <code>staff123</code></p>
+          <p>Admin: <code>ritadmin</code> / <code>ritxerox123</code></p>
+          <small>Demo only. Do not use these credentials on a public website.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATION -->
+    <section id="appView" class="hidden">
+      <div class="page-heading">
+        <div>
+          <div id="pageEyebrow" class="eyebrow">YOUR WORKSPACE</div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageDescription" class="muted">Welcome to your academic workspace.</p>
+        </div>
+        <div id="currentDate" class="date-chip"></div>
+      </div>
+
+      <nav id="navigation" class="navigation"></nav>
+      <div id="statsGrid" class="stats-grid"></div>
+
+      <!-- STUDENT PAGES -->
+      <section id="studentPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">ACADEMIC LIBRARY</div>
+            <h2>Find your study materials</h2>
+            <p class="muted">Filter resources and open a subject to see its notes.</p>
+          </div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="field">
+            <label for="studentDept">Department</label>
+            <select id="studentDept"></select>
+          </div>
+          <div class="field">
+            <label for="studentSem">Semester</label>
+            <select id="studentSem"></select>
+          </div>
+          <div class="field field-wide">
+            <label for="subjectSearch">Search subjects or notes</label>
+            <input id="subjectSearch" placeholder="e.g. Data Structures">
+          </div>
+        </div>
+
+        <div id="studentSubjects" class="subject-grid"></div>
+
+        <section id="studentNotes" class="subpanel hidden">
+          <button id="backSubjects" class="btn btn-outline">← All subjects</button>
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">SUBJECT FOLDER</div>
+              <h2 id="studentSubjectTitle"></h2>
+              <p id="studentSubjectInfo" class="muted"></p>
+            </div>
+          </div>
+          <div id="studentNotesList"></div>
+        </section>
+
+        <!-- STUDY PLANNER -->
+        <section class="panel spaced" id="studyPlanner">
+          <div class="eyebrow">PLAN YOUR SUCCESS</div>
+          <h2>My Study Planner</h2>
+          <p class="muted">Organise your study sessions and track your progress.</p>
+
+          <div class="planner-stats">
+            <div class="planner-stat">
+              <span id="plannerTotal">0</span>
+              <small>Total tasks</small>
+            </div>
+            <div class="planner-stat">
+              <span id="plannerCompleted">0</span>
+              <small>Completed</small>
+            </div>
+            <div class="planner-stat">
+              <span id="plannerProgress">0%</span>
+              <small>Progress</small>
+            </div>
+          </div>
+
+          <div class="planner-progress-track">
+            <div id="plannerProgressBar"></div>
+          </div>
+
+          <form id="plannerForm" class="planner-form">
+            <div class="field">
+              <label for="plannerSubject">Subject</label>
+              <input id="plannerSubject" required placeholder="e.g. Mathematics">
+            </div>
+
+            <div class="field">
+              <label for="plannerTopic">Topic / Task</label>
+              <input id="plannerTopic" required placeholder="e.g. Unit 1 revision">
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="plannerDate">Study date</label>
+                <input id="plannerDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="plannerDuration">Duration (minutes)</label>
+                <input id="plannerDuration" type="number" min="5" max="1440" value="60" required>
+              </div>
+            </div>
+
+            <button class="btn btn-primary full" type="submit">
+              + Add study task
+            </button>
+            <p id="plannerMessage" class="muted" aria-live="polite"></p>
+          </form>
+
+          <div class="planner-toolbar">
+            <h3>My study schedule</h3>
+            <select id="plannerFilter" aria-label="Filter study tasks">
+              <option value="all">All tasks</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div id="plannerTaskList" class="planner-task-list"></div>
+        </section>
+
+        <!-- SAVED RESOURCES -->
+        <section class="panel spaced">
+          <div class="eyebrow">SAVED RESOURCES</div>
+          <h2>My bookmarks</h2>
+          <div id="bookmarkList" class="resource-list"></div>
+        </section>
+      </section>
+
+      <!-- STAFF PAGES -->
+      <section id="staffPage" class="page hidden">
+        <div class="two-column">
+          <section class="panel">
+            <div class="eyebrow">CONTENT MANAGEMENT</div>
+            <h2>Upload study material</h2>
+            <p class="muted">Select a PDF and assign it to a subject and unit.</p>
+
+            <form id="uploadForm">
+              <label for="uploadTitle">Resource title</label>
+              <input id="uploadTitle" required placeholder="e.g. Unit 1 Lecture Notes">
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="uploadDept">Department</label>
+                  <select id="uploadDept"></select>
+                </div>
+                <div class="field">
+                  <label for="uploadSem">Semester</label>
+                  <select id="uploadSem"></select>
+                </div>
+              </div>
+
+              <label for="uploadSubject">Subject</label>
+              <select id="uploadSubject" required></select>
+
+              <label for="uploadUnit">Unit</label>
+              <select id="uploadUnit">
+                <option value="1">Unit 1</option>
+                <option value="2">Unit 2</option>
+                <option value="3">Unit 3</option>
+                <option value="4">Unit 4</option>
+                <option value="5">Unit 5</option>
+                <option value="Other">Other / General</option>
+              </select>
+
+              <label for="pdfFile">PDF file</label>
+              <input id="pdfFile" type="file" accept=".pdf,application/pdf" required>
+
+              <button class="btn btn-primary full" type="submit">Upload resource ↑</button>
+              <p id="uploadMessage" class="muted" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="eyebrow">YOUR CONTRIBUTIONS</div>
+            <h2>Upload guidelines</h2>
+            <div class="guideline">
+              <span class="guideline-number">01</span>
+              <div><strong>Use clear titles</strong><p class="muted">Include the topic, unit, or resource type.</p></div>
+            </div>
+            <div class="guideline">
+              <span class="guideline-number">02</span>
+              <div><strong>Choose the correct subject</strong><p class="muted">Select the right department and semester.</p></div>
+            </div>
+            <div class="guideline">
+              <span class="guideline-number">03</span>
+              <div><strong>Upload PDF files</strong><p class="muted">The local demo accepts PDF files only.</p></div>
+            </div>
+            <div class="notice">Local demo: uploaded files are stored in this browser. They are not automatically shared with other computers.</div>
+          </section>
+        </div>
+
+        <section class="panel spaced">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">RESOURCE LIBRARY</div>
+              <h2>Uploaded materials</h2>
+            </div>
+            <input id="staffSearch" class="search-input" placeholder="Search uploads...">
+          </div>
+          <div id="staffResourceList" class="resource-list"></div>
+        </section>
+      </section>
+
+      <!-- ADMIN PAGES -->
+      <section id="adminPage" class="page hidden">
+        <div class="admin-grid">
+          <section class="panel">
+            <div class="eyebrow">ACADEMIC STRUCTURE</div>
+            <h2>Manage departments</h2>
+            <form id="departmentForm" class="inline-form">
+              <input id="newDepartment" required placeholder="New department code">
+              <button class="btn btn-primary" type="submit">Add</button>
+            </form>
+            <div id="departmentList" class="resource-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="eyebrow">COURSE CATALOGUE</div>
+            <h2>Manage subjects</h2>
+            <form id="subjectForm">
+              <label for="adminDept">Department</label>
+              <select id="adminDept"></select>
+              <label for="adminSem">Semester</label>
+              <select id="adminSem"></select>
+              <label for="newSubject">Subject name</label>
+              <input id="newSubject" required placeholder="Enter subject name">
+              <button class="btn btn-primary full" type="submit">Add subject +</button>
+            </form>
+            <div id="adminSubjectList" class="resource-list spaced"></div>
+          </section>
+
+          <section class="panel">
+            <div class="eyebrow">STAFF DIRECTORY</div>
+            <h2>Staff assignments</h2>
+            <p class="muted">Record a staff member and their assigned department.</p>
+            <form id="assignmentForm">
+              <label for="assignmentName">Staff name</label>
+              <input id="assignmentName" required placeholder="Enter staff name">
+              <label for="assignmentUsername">Staff username</label>
+              <input id="assignmentUsername" required placeholder="e.g. staff_jones">
+              <label for="assignmentDept">Department</label>
+              <select id="assignmentDept"></select>
+              <button class="btn btn-primary full" type="submit">Add assignment</button>
+            </form>
+            <p class="small muted">Assignments are records for this demo; they do not create real login accounts.</p>
+            <div id="assignmentList" class="resource-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="eyebrow">CONTENT OVERSIGHT</div>
+            <h2>Manage uploaded resources</h2>
+            <p class="muted">Review and remove uploaded files from this browser.</p>
+            <div id="adminResourceList" class="resource-list"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">RIT NOTES HUB <span>·</span> Academic Resource Portal</footer>
+
+  <script src="app.js"></script>
+  <script src="study-planner.js"></script>
+</body>
+</html>
